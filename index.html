@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Building with G-O-D Windows | Architectural Typography</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* better for interactive drag/click but not intrusive */
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+            font-family: 'Courier New', 'Fira Code', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+        }
+
+        /* main card container */
+        .god-arcade {
+            background: #2b2b2b;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.1);
+            padding: 20px 25px 30px 25px;
+            transition: all 0.2s;
+        }
+
+        /* ascii building panel */
+        .building-panel {
+            background: #0f1720;
+            border-radius: 28px;
+            padding: 20px 20px 15px 20px;
+            box-shadow: inset 0 0 0 2px #4e5b6e, 0 12px 24px rgba(0,0,0,0.4);
+        }
+
+        pre {
+            margin: 0;
+            font-family: 'Courier New', 'SF Mono', 'Cascadia Code', monospace;
+            font-size: 14px;
+            line-height: 1.25;
+            letter-spacing: 0.5px;
+            color: #e3e9f2;
+            text-shadow: 0 0 2px #2a6f8f;
+            background: #0a0f18;
+            padding: 18px 12px;
+            border-radius: 20px;
+            overflow-x: auto;
+            white-space: pre;
+            tab-size: 2;
+        }
+
+        /* interactive controls */
+        .controls {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            background: #1e2a32;
+            padding: 16px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .ctrl-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0e1a1f;
+            padding: 5px 20px;
+            border-radius: 40px;
+            box-shadow: inset 0 1px 2px #2e4a55, 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .ctrl-group label {
+            font-weight: bold;
+            color: #c2e0f0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        input {
+            background: #fef9e8;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 28px;
+            font-family: monospace;
+            font-weight: bold;
+            width: 70px;
+            text-align: center;
+            font-size: 1rem;
+            box-shadow: inset 0 1px 3px #00000030, 0 1px 0 #ffffff40;
+        }
+
+        button {
+            background: #ffb347;
+            background: linear-gradient(135deg, #ffb347, #ff8c1a);
+            border: none;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 6px 18px;
+            border-radius: 32px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            color: #1e2a1f;
+            box-shadow: 0 3px 0 #a34f1a;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #a34f1a;
+        }
+
+        .legend {
+            margin-top: 20px;
+            background: #00000070;
+            border-radius: 36px;
+            padding: 12px 20px;
+            backdrop-filter: blur(4px);
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #ffefcf;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 28px;
+        }
+
+        .god-highlight {
+            color: #ffd966;
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: #1f2a1b;
+            padding: 0 8px;
+            border-radius: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 0 0 12px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.6rem;
+            letter-spacing: 4px;
+            color: #f7d44a;
+            text-shadow: 0 2px 0 #7a2e00;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 16px;
+            color: #adc6b4;
+        }
+
+        @media (max-width: 720px) {
+            pre { font-size: 10px; line-height: 1.2; }
+            .ctrl-group label { font-size: 0.7rem; }
+            input { width: 55px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="god-arcade">
+    <h2>✧ BUILDING · G O D ✧</h2>
+    <div class="building-panel">
+        <pre id="asciiCanvas">Loading architectural blueprint...</pre>
+    </div>
+
+    <div class="controls">
+        <div class="ctrl-group">
+            <label>📐 WIDTH</label>
+            <input type="number" id="bldWidth" min="45" max="100" step="1" value="62">
+        </div>
+        <div class="ctrl-group">
+            <label>📏 HEIGHT</label>
+            <input type="number" id="bldHeight" min="18" max="38" step="1" value="25">
+        </div>
+        <div class="ctrl-group">
+            <label>🔍 WINDOW SIZE</label>
+            <input type="number" id="winSize" min="5" max="12" step="1" value="9">
+        </div>
+        <button id="rebuildBtn">⟳ REBUILD FACADE</button>
+    </div>
+
+    <div class="legend">
+        <span>🪟 <strong style="color:#7ec8e0">G</strong> · Gothic Letterform</span>
+        <span>⭕ <strong style="color:#e0b07e">O</strong> · Circular Radiance</span>
+        <span>🪞 <strong style="color:#9fd3a3">D</strong> · Divine Capital</span>
+        <span>✨ <span class="god-highlight">G O D</span> · Sacred Sequence</span>
+    </div>
+    <footer>moving vehicle view → windows spell G O D from left to right</footer>
+</div>
+
+<script>
+    (function() {
+        // ----- DOM elements -----
+        const canvasPre = document.getElementById('asciiCanvas');
+        const widthInput = document.getElementById('bldWidth');
+        const heightInput = document.getElementById('bldHeight');
+        const sizeInput = document.getElementById('winSize');
+        const rebuildBtn = document.getElementById('rebuildBtn');
+
+        // ---- default parameters (mirror COBOL spirit) ----
+        let buildingWidth = 62;     // WS-BUILDING-WIDTH
+        let buildingHeight = 25;    // WS-BUILDING-HEIGHT
+        let windowSize = 9;         // WS-WINDOW-SIZE (height of each window shape)
+        // Positions based on width (G at ~ col 6, O at center-left, D at right)
+        // But we need dynamic positioning so that windows don't overlap & are visible.
+        // Original COBOL had fixed X: G=5, O=25, D=45 (for width=60)
+        // We'll compute relative positions proportional to width
+        let windowG_X = 5;
+        let windowO_X = 25;
+        let windowD_X = 45;
+        let windowY = 10;   // vertical start (floor from top)
+
+        // Recalculate positions when width changes
+        function updateWindowPositions() {
+            // keep margins: building edges (|) at col 1 and col width.
+            // windows need spacing: each window occupies about 8-9 cols width (G shape width 8)
+            // We'll set G at left 4, O at middle region, D at right.
+            const usableWidth = buildingWidth - 2; // minus side borders
+            // each letter block width approx 8~9 characters, need spacing.
+            // best practice: G at column 4, O at column around buildingWidth/2 - 4, D at buildingWidth - 11
+            let gX = 4;
+            let oX = Math.floor(buildingWidth / 2) - 4;
+            let dX = buildingWidth - 11;
+            // safety boundaries: ensure windows not overlap and stay inside
+            if (gX < 2) gX = 2;
+            if (oX < gX + 8) oX = gX + 9;
+            if (dX < oX + 8) dX = oX + 9;
+            if (dX + 8 > buildingWidth) dX = buildingWidth - 9;
+            if (dX < 2) dX = 2;
+            if (oX < 2) oX = 2;
+            windowG_X = gX;
+            windowO_X = oX;
+            windowD_X = dX;
+        }
+
+        // ---- ASCII letter rendering (faithful to COBOL patterns but adapted for dynamic size) ----
+        // Each letter function receives (rowIndex relative to window top, totalSize) and returns array of strings for columns.
+        // Since original used fixed 9 rows (size 9), we will scale patterns for variable windowSize (5 to 12)
+        // but to keep readability we keep the same proportions but if size >9 we pad middle, if <9 we trim smartly.
+        // For simplicity & iconic appearance, we use the classic 9-row patterns but adapt for other sizes using scaling? 
+        // Better: use original patterns with interpolation (maintain recognizable G,O,D). We'll design functions that for any size 5..12
+        // generate robust ascii. However, the original COBOL used exact row by row "G", "+" etc. We'll implement functions returning line string for each letter.
+        
+        // Helper: generate a row string for a letter at specific X coordinate, within a line buffer.
+        // We'll produce drawing based on relative row index (0 .. windowSize-1)
+        // For each letter we use a stylized representation that resembles G,O,D.
+        // Patterns are classic: G like block letter, O as ring, D as semicircle.
+        // Because the COBOL code is elegant, we will map row index to character fragments.
+        
+        // G letter patterns (9 rows default). We'll create a pattern array for size 9 and then stretch/shrink if needed.
+        // But to keep design beautiful, we implement pattern maps for G,O,D using parameter 'size' (odd/even both works)
+        // We'll compute pattern based on relative row proportion.
+        // Using robust template: rows[0..size-1] -> characters.
+        function getLetterGRow(rowRel, totalRows, letterX, lineBuffer) {
+            // totalRows = windowSize (9 recommended). We'll normalize rowRel [0..totalRows-1]
+            // classic G: resembles a block with a horizontal bar and inner notch.
+            // We'll replicate original COBOL style mapping normalized.
+            // For simplicity we use rule-based art:
+            // Top row: "G" + "++++++" + "G"  (width = 8 columns)
+            // Bottom row: "G" + "++++++" + "G"
+            // left edge always G, right edge always G, and interior "+" fill.
+            // middle lines have indent.
+            // We'll use a standard 8-column width for G. Columns relative to letterX
+            const width = 8; // fixed letter footprint columns (0..7)
+            if (rowRel === 0 || rowRel === totalRows-1) {
+                // top and bottom edge
+                for (let i = 0; i < width; i++) {
+                    if (i === 0) lineBuffer[letterX] = 'G';
+                    else if (i === width-1) lineBuffer[letterX + i] = 'G';
+                    else lineBuffer[letterX + i] = '+';
+                }
+            } 
+            else if (rowRel === 1 || rowRel === totalRows-2) {
+                // second line & second last: G at left, G at right
+                lineBuffer[letterX] = 'G';
+                lineBuffer[letterX + width-1] = 'G';
+                // optionally inner spaces (empty) -> we keep spaces, but original used '+' on right side? let's keep clean
+                // but to match window look, leave interior as spaces? But windows have frame? We'll fill '+' only on edges? better consistency: interior blank.
+                // For aesthetic building window, use blank interior, but keep edge G's.
+            }
+            else if (rowRel === 2) {
+                // special line: G at left, plus signs inside then right G.
+                lineBuffer[letterX] = 'G';
+                lineBuffer[letterX + 2] = '+';
+                lineBuffer[letterX + 4] = '+';
+                lineBuffer[letterX + width-1] = 'G';
+            }
+            else if (rowRel === 3) {
+                lineBuffer[letterX] = 'G';
+                lineBuffer[letterX + 3] = '+';
+                lineBuffer[letterX + 4] = '+';
+                lineBuffer[letterX + 5] = '+';
+                lineBuffer[letterX + 6] = '+';
+                lineBuffer[letterX + width-1] = 'G';
+                if(width-1 > 7) lineBuffer[letterX+7] = 'G';
+            }
+            else if (rowRel === 4) {
+                lineBuffer[letterX] = 'G';
+                lineBuffer[letterX + width-1] = 'G';
+                // horizontal bar extension
+                lineBuffer[letterX + 4] = '+';
+                lineBuffer[letterX + 5] = '+';
+            }
+            else if (rowRel === 5) {
+                lineBuffer[letterX] = 'G';
+                lineBuffer[letterX + 2] = '+';
+                lineBuffer[letterX + 4] = '+';
+                lineBuffer[letterX + width-1] = 'G';
+            }
+            else {
+                // other rows left and right edge
+                lineBuffer[letterX] = 'G';
+                lineBuffer[letterX + width-1] = 'G';
+            }
+            // if totalRows > 9 we replicate middle rows; if less, we compress but still readable.
+        }
+        
+        // O letter: circle shape (mostly left and right border O, top and bottom filled with O + + + O)
+        function getLetterORow(rowRel, totalRows, letterX, lineBuffer) {
+            const width = 8; // O width 8 cols
+            const mid = Math.floor(totalRows/2);
+            // top and bottom
+            if (rowRel === 0 || rowRel === totalRows-1) {
+                for (let i=0; i<width; i++) {
+                    if (i===0) lineBuffer[letterX] = 'O';
+                    else if (i===width-1) lineBuffer[letterX+i] = 'O';
+                    else lineBuffer[letterX+i] = '+';
+                }
+            } 
+            else if (rowRel === 1 || rowRel === totalRows-2 || rowRel === totalRows-3 || rowRel === 2 || rowRel === totalRows-4) {
+                // left & right O borders
+                lineBuffer[letterX] = 'O';
+                lineBuffer[letterX + width-1] = 'O';
+                // optional internal + for deeper texture? we keep simple
+            }
+            else {
+                lineBuffer[letterX] = 'O';
+                lineBuffer[letterX + width-1] = 'O';
+                // some interior accents for bigger size
+                if (totalRows > 8 && (rowRel === 3 || rowRel === totalRows-4)) {
+                    lineBuffer[letterX + 2] = '+';
+                    lineBuffer[letterX + 5] = '+';
+                }
+            }
+        }
+
+        // D letter: left vertical line D, right side curved.
+        function getLetterDRow(rowRel, totalRows, letterX, lineBuffer) {
+            const width = 8;
+            // D style: left edge always D, right side varies
+            if (rowRel === 0 || rowRel === totalRows-1) {
+                // top and bottom full D + + + + + D
+                for (let i=0; i<width; i++) {
+                    if (i===0) lineBuffer[letterX] = 'D';
+                    else if (i===width-1) lineBuffer[letterX+i] = 'D';
+                    else lineBuffer[letterX+i] = '+';
+                }
+            }
+            else if (rowRel === 1 || rowRel === totalRows-2) {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+            else if (rowRel === 2) {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + width-2] = '+';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+            else if (rowRel === 3) {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + 4] = '+';
+                lineBuffer[letterX + 5] = '+';
+                lineBuffer[letterX + 6] = '+';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+            else if (rowRel === 4) {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + 3] = '+';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+            else if (rowRel === 5) {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + 2] = '+';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+            else if (rowRel === 6) {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + 1] = '+';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+            else {
+                lineBuffer[letterX] = 'D';
+                lineBuffer[letterX + width-1] = 'D';
+            }
+        }
+
+        // main render building
+        function renderBuilding() {
+            // get current params
+            buildingWidth = parseInt(widthInput.value, 10);
+            buildingHeight = parseInt(heightInput.value, 10);
+            windowSize = parseInt(sizeInput.value, 10);
+            if (isNaN(buildingWidth)) buildingWidth = 62;
+            if (isNaN(buildingHeight)) buildingHeight = 25;
+            if (isNaN(windowSize)) windowSize = 9;
+            buildingWidth = Math.min(100, Math.max(40, buildingWidth));
+            buildingHeight = Math.min(38, Math.max(14, buildingHeight));
+            windowSize = Math.min(12, Math.max(5, windowSize));
+            widthInput.value = buildingWidth;
+            heightInput.value = buildingHeight;
+            sizeInput.value = windowSize;
+            
+            updateWindowPositions();
+            // Y position: center windows vertically (approx)
+            let windowYPos = Math.floor((buildingHeight - windowSize) / 2);
+            if (windowYPos < 2) windowYPos = 2;
+            if (windowYPos + windowSize > buildingHeight - 1) windowYPos = buildingHeight - windowSize - 1;
+            
+            const lines = [];
+            // iterate rows 1 to buildingHeight (1-indexed like COBOL)
+            for (let row = 1; row <= buildingHeight; row++) {
+                let lineArr = new Array(buildingWidth + 2).fill(' ');
+                // leftmost and rightmost border
+                lineArr[1] = '|';
+                lineArr[buildingWidth] = '|';
+                
+                // draw top & bottom borders (roof / floor) horizontal lines
+                if (row === 1 || row === buildingHeight) {
+                    // top roof and ground floor: +---+ pattern
+                    for (let col = 1; col <= buildingWidth; col++) {
+                        if (col === 1) lineArr[col] = '+';
+                        else if (col === buildingWidth) lineArr[col] = '+';
+                        else lineArr[col] = '-';
+                    }
+                } else {
+                    // check if current row is within window Y range
+                    const inWindowZone = (row >= windowYPos && row < windowYPos + windowSize);
+                    if (inWindowZone) {
+                        const rowRel = row - windowYPos; // 0-index relative inside window
+                        // draw G window if X valid
+                        if (windowG_X >= 2 && windowG_X + 7 <= buildingWidth) {
+                            getLetterGRow(rowRel, windowSize, windowG_X, lineArr);
+                        }
+                        if (windowO_X >= 2 && windowO_X + 7 <= buildingWidth) {
+                            getLetterORow(rowRel, windowSize, windowO_X, lineArr);
+                        }
+                        if (windowD_X >= 2 && windowD_X + 7 <= buildingWidth) {
+                            getLetterDRow(rowRel, windowSize, windowD_X, lineArr);
+                        }
+                    }
+                }
+                
+                // fill missing border or empty spaces
+                // ensure edges not overwritten
+                if (row !== 1 && row !== buildingHeight) {
+                    if (lineArr[1] !== '|') lineArr[1] = '|';
+                    if (lineArr[buildingWidth] !== '|') lineArr[buildingWidth] = '|';
+                }
+                // assemble string from index 1 to buildingWidth (inclusive)
+                let lineStr = '';
+                for (let c = 1; c <= buildingWidth; c++) {
+                    let ch = lineArr[c];
+                    if (ch === undefined || ch === ' ') ch = ' ';
+                    lineStr += ch;
+                }
+                lines.push(lineStr);
+            }
+            
+            // Build final ascii art + title lines
+            let output = '';
+            output += '╔' + '═'.repeat(buildingWidth) + '╗\n';
+            output += '║' + centerText('GOD WINDOW BUILDING', buildingWidth) + '║\n';
+            output += '╚' + '═'.repeat(buildingWidth) + '╝\n';
+            lines.forEach(l => {
+                output += '█' + l + '█\n';
+            });
+            output += '└' + '─'.repeat(buildingWidth) + '┘\n';
+            output += '  ' + 'GOD'.split('').map((l,idx) => {
+                if(idx===0) return '← G  ';
+                if(idx===1) return '  O  ';
+                return '  D →';
+            }).join('') + '\n';
+            canvasPre.innerText = output;
+        }
+        
+        function centerText(text, width) {
+            let spaces = width - text.length;
+            let left = Math.floor(spaces/2);
+            let right = spaces - left;
+            return ' '.repeat(left) + text + ' '.repeat(right);
+        }
+        
+        // Event handlers + initial sync
+        function rebuildFromUI() {
+            renderBuilding();
+        }
+        
+        rebuildBtn.addEventListener('click', rebuildFromUI);
+        widthInput.addEventListener('change', rebuildFromUI);
+        heightInput.addEventListener('change', rebuildFromUI);
+        sizeInput.addEventListener('change', rebuildFromUI);
+        
+        // also recompute positions on width update more dynamically inside render, but ensure
+        window.addEventListener('resize', () => {});
+        
+        // initial render
+        renderBuilding();
+        
+        // add responsive console description
+        console.log('Interactive building with G-O-D windows | COBOL spirit ascii art');
+    })();
+</script>
+</body>
+</html>
